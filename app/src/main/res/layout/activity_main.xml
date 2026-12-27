@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:layoutDirection="rtl" android:background="?attr/colorSurface">
+
+    <com.google.android.material.appbar.AppBarLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        app:liftOnScroll="true" android:background="?attr/colorSurface">
+        <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar"
+android:layout_width="match_parent" android:layout_height="?attr/actionBarSize"
+app:title="سماء" app:titleCentered="false"/>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior" android:clipToPadding="false">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+android:orientation="vertical" android:padding="16dp">
+<TextView android:id="@+id/cityName" android:layout_width="wrap_content" android:layout_height="wrap_content"
+    android:textSize="22sp" android:textStyle="bold" android:textColor="?attr/colorOnSurface" android:text="القاهرة"/>
+<TextView android:id="@+id/citySub" android:layout_width="wrap_content" android:layout_height="wrap_content"
+    style="@style/Text.Samaa.Label" android:paddingBottom="12dp"/>
+<com.google.android.material.card.MaterialCardView android:id="@+id/updateCard" style="@style/Widget.Samaa.Card"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp"
+        android:visibility="gone" app:cardBackgroundColor="?attr/colorPrimaryContainer">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp">
+            <TextView android:id="@+id/updateTitle" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                style="@style/TextAppearance.Material3.TitleSmall" android:textStyle="bold"
+                android:textColor="?attr/colorOnPrimaryContainer" android:text="فيه نسخة جديدة"/>
+            <TextView android:id="@+id/updateNotes" android:layout_width="match_parent" android:layout_height="wrap_content"
+                style="@style/TextAppearance.Material3.BodySmall" android:textColor="?attr/colorOnPrimaryContainer"
+                android:paddingTop="4dp" android:maxLines="4" android:ellipsize="end"/>
+            <com.google.android.material.button.MaterialButton android:id="@+id/updateButton"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                android:text="نزّل وثبّت"/>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+    <com.google.android.material.card.MaterialCardView android:id="@+id/alertCard" style="@style/Widget.Samaa.Card"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp"
+        android:visibility="gone" app:cardBackgroundColor="?attr/colorTertiaryContainer">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+<TextView android:id="@+id/alertTitle" android:layout_width="wrap_content" android:layout_height="wrap_content"
+    style="@style/TextAppearance.Material3.TitleSmall" android:textStyle="bold" android:textColor="?attr/colorOnTertiaryContainer"/>
+<TextView android:id="@+id/alertBody" android:layout_width="wrap_content" android:layout_height="wrap_content"
+    style="@style/TextAppearance.Material3.BodyMedium" android:textColor="?attr/colorOnTertiaryContainer" android:paddingTop="4dp"/>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+<com.google.android.material.card.MaterialCardView android:id="@+id/heroCard" style="@style/Widget.Samaa.Card"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+android:orientation="vertical" android:padding="16dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+        <TextView android:id="@+id/temp" android:layout_width="wrap_content" android:layout_height="wrap_content"
+android:textSize="64sp" android:textStyle="bold" android:includeFontPadding="false" android:textColor="?attr/colorOnSurface" android:text="--°"/>
+        <TextView android:id="@+id/cond" android:layout_width="wrap_content" android:layout_height="wrap_content"
+android:textSize="16sp" android:textColor="?attr/colorOnSurface" android:text=""/>
+        <TextView android:id="@+id/feels" android:layout_width="wrap_content" android:layout_height="wrap_content"
+style="@style/Text.Samaa.Label" android:paddingTop="4dp" android:textSize="13sp"/>
+    </LinearLayout>
+    <com.sam.samaa.WeatherIconView android:id="@+id/icon" android:layout_width="96dp" android:layout_height="96dp"/>
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingTop="8dp">
+    <TextView android:id="@+id/hilow" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        style="@style/Text.Samaa.Label" android:textSize="13sp"/>
+    <TextView android:id="@+id/updated" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Label"/>
+</LinearLayout></LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+<com.google.android.material.card.MaterialCardView style="@style/Widget.Samaa.Card"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+android:orientation="vertical" android:padding="16dp">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/Text.Samaa.Section" android:text="التفاصيل"/>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+android:orientation="horizontal"><LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+    android:layout_weight="1" android:orientation="vertical" android:paddingVertical="8dp">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Label" android:text="الرياح"/>
+    <TextView android:id="@+id/windValue" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Value" android:paddingTop="2dp" android:text="--"/>
+    <TextView android:id="@+id/windSub" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Label" android:textSize="11sp"/>
+</LinearLayout><LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+    android:layout_weight="1" android:orientation="vertical" android:paddingVertical="8dp">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Label" android:text="الرطوبة"/>
+    <TextView android:id="@+id/humValue" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Value" android:paddingTop="2dp" android:text="--"/>
+    <TextView android:id="@+id/humSub" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Label" android:textSize="11sp"/>
+</LinearLayout></LinearLayout><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+android:orientation="horizontal"><LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+    android:layout_weight="1" android:orientation="vertical" android:paddingVertical="8dp">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Label" android:text="الضغط"/>
+    <TextView android:id="@+id/pressValue" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Value" android:paddingTop="2dp" android:text="--"/>
+    <TextView android:id="@+id/pressSub" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Label" android:textSize="11sp"/>
+</LinearLayout><LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+    android:layout_weight="1" android:orientation="vertical" android:paddingVertical="8dp">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Label" android:text="الرؤية"/>
+    <TextView android:id="@+id/visValue" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Value" android:paddingTop="2dp" android:text="--"/>
+    <TextView android:id="@+id/visSub" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Label" android:textSize="11sp"/>
+</LinearLayout></LinearLayout><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+android:orientation="horizontal"><LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+    android:layout_weight="1" android:orientation="vertical" android:paddingVertical="8dp">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Label" android:text="الأشعة فوق البنفسجية"/>
+    <TextView android:id="@+id/uvValue" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Value" android:paddingTop="2dp" android:text="--"/>
+    <TextView android:id="@+id/uvSub" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Label" android:textSize="11sp"/>
+</LinearLayout><LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+    android:layout_weight="1" android:orientation="vertical" android:paddingVertical="8dp">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Label" android:text="السحاب"/>
+    <TextView android:id="@+id/cloudValue" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Value" android:paddingTop="2dp" android:text="--"/>
+    <TextView android:id="@+id/cloudSub" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Label" android:textSize="11sp"/>
+</LinearLayout></LinearLayout><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+android:orientation="horizontal"><LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+    android:layout_weight="1" android:orientation="vertical" android:paddingVertical="8dp">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Label" android:text="نقطة الندى"/>
+    <TextView android:id="@+id/dewValue" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Value" android:paddingTop="2dp" android:text="--"/>
+    <TextView android:id="@+id/dewSub" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Label" android:textSize="11sp"/>
+</LinearLayout><LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+    android:layout_weight="1" android:orientation="vertical" android:paddingVertical="8dp">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Label" android:text="الأمطار"/>
+    <TextView android:id="@+id/rainValue" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Value" android:paddingTop="2dp" android:text="--"/>
+    <TextView android:id="@+id/rainSub" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Label" android:textSize="11sp"/>
+</LinearLayout></LinearLayout></LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+<com.google.android.material.card.MaterialCardView style="@style/Widget.Samaa.Card"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+android:orientation="vertical" android:padding="16dp">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/Text.Samaa.Section" android:text="الساعات الجاية"/>
+<HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:scrollbars="none" android:paddingTop="8dp">
+    <LinearLayout android:id="@+id/hourlyRow" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal"/>
+</HorizontalScrollView></LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+<com.google.android.material.card.MaterialCardView style="@style/Widget.Samaa.Card"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+android:orientation="vertical" android:padding="16dp">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/Text.Samaa.Section" android:text="الأيام الجاية"/>
+<LinearLayout android:id="@+id/dailyList" android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:paddingTop="4dp"/></LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+<com.google.android.material.card.MaterialCardView style="@style/Widget.Samaa.Card"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+android:orientation="vertical" android:padding="16dp">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/Text.Samaa.Section" android:text="الشمس"/>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+android:orientation="horizontal"><LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+    android:layout_weight="1" android:orientation="vertical" android:paddingVertical="8dp">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Label" android:text="الشروق"/>
+    <TextView android:id="@+id/srValue" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Value" android:paddingTop="2dp" android:text="--"/>
+    <TextView android:id="@+id/srSub" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Label" android:textSize="11sp"/>
+</LinearLayout><LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+    android:layout_weight="1" android:orientation="vertical" android:paddingVertical="8dp">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Label" android:text="الغروب"/>
+    <TextView android:id="@+id/ssValue" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Value" android:paddingTop="2dp" android:text="--"/>
+    <TextView android:id="@+id/ssSub" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Label" android:textSize="11sp"/>
+</LinearLayout></LinearLayout><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+android:orientation="horizontal"><LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+    android:layout_weight="1" android:orientation="vertical" android:paddingVertical="8dp">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Label" android:text="طول النهار"/>
+    <TextView android:id="@+id/dayLenValue" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Value" android:paddingTop="2dp" android:text="--"/>
+    <TextView android:id="@+id/dayLenSub" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Label" android:textSize="11sp"/>
+</LinearLayout><LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+    android:layout_weight="1" android:orientation="vertical" android:paddingVertical="8dp">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Label" android:text="أعلى UV"/>
+    <TextView android:id="@+id/uvMaxValue" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Value" android:paddingTop="2dp" android:text="--"/>
+    <TextView android:id="@+id/uvMaxSub" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Label" android:textSize="11sp"/>
+</LinearLayout></LinearLayout></LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+<com.google.android.material.card.MaterialCardView style="@style/Widget.Samaa.Card"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+android:orientation="vertical" android:padding="16dp">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/Text.Samaa.Section" android:text="أبرز المتوقع (48 ساعة)"/>
+<LinearLayout android:id="@+id/airRow" android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="horizontal" android:gravity="center_vertical" android:paddingTop="12dp">
+    <View android:layout_width="44dp" android:layout_height="44dp" android:background="@drawable/circle_soft"/>
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        android:orientation="vertical" android:paddingStart="12dp">
+        <TextView android:id="@+id/airTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/Text.Samaa.Value" android:text="أتربة · جودة الهوا"/>
+        <TextView android:id="@+id/airValue" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/Text.Samaa.Label" android:textSize="13sp"/>
+        <TextView android:id="@+id/airNote" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/Text.Samaa.Label"/>
+    </LinearLayout>
+</LinearLayout>
+<LinearLayout android:id="@+id/tomRow" android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="horizontal" android:gravity="center_vertical" android:paddingTop="12dp">
+    <View android:layout_width="44dp" android:layout_height="44dp" android:background="@drawable/circle_soft"/>
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        android:orientation="vertical" android:paddingStart="12dp">
+        <TextView android:id="@+id/tomTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/Text.Samaa.Value"/>
+        <TextView android:id="@+id/tomValue" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/Text.Samaa.Label" android:textSize="13sp"/>
+        <TextView android:id="@+id/tomNote" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/Text.Samaa.Label"/>
+    </LinearLayout>
+</LinearLayout></LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+<com.google.android.material.card.MaterialCardView style="@style/Widget.Samaa.Card"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+android:orientation="vertical" android:padding="16dp">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/Text.Samaa.Section" android:text="في مثل هذا اليوم"/>
+<TextView android:id="@+id/onTodaySub" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/Text.Samaa.Label"/>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingTop="12dp">
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center_horizontal">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/Text.Samaa.Label" android:text="المتوسط"/>
+        <TextView android:id="@+id/avgValue" android:layout_width="wrap_content" android:layout_height="wrap_content"
+android:textSize="18sp" android:textStyle="bold" android:textColor="?attr/colorOnSurface" android:text="--"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/Text.Samaa.Label" android:text="1991–2020"/>
+    </LinearLayout>
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center_horizontal">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/Text.Samaa.Label" android:text="أقل درجة"/>
+        <TextView android:id="@+id/recLowValue" android:layout_width="wrap_content" android:layout_height="wrap_content"
+android:textSize="18sp" android:textStyle="bold" android:textColor="?attr/colorPrimary" android:text="--"/>
+        <TextView android:id="@+id/recLowYear" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/Text.Samaa.Label"/>
+    </LinearLayout>
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center_horizontal">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/Text.Samaa.Label" android:text="أعلى درجة"/>
+        <TextView android:id="@+id/recHighValue" android:layout_width="wrap_content" android:layout_height="wrap_content"
+android:textSize="18sp" android:textStyle="bold" android:textColor="?attr/colorTertiary" android:text="--"/>
+        <TextView android:id="@+id/recHighYear" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/Text.Samaa.Label"/>
+    </LinearLayout>
+</LinearLayout>
+<TextView android:id="@+id/onTodayCmp" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/Text.Samaa.Label" android:paddingTop="10dp"/>
+<TextView android:id="@+id/onTodayNote" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/Text.Samaa.Label" android:paddingTop="6dp" android:textSize="11sp"/></LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+<com.google.android.material.card.MaterialCardView style="@style/Widget.Samaa.Card"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+android:orientation="vertical" android:padding="16dp">
+<TextView android:id="@+id/seaTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/Text.Samaa.Section" android:text="البحر"/>
+<TextView android:id="@+id/seaSub" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/Text.Samaa.Label"/>
+<LinearLayout android:id="@+id/seaBlock" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingTop="8dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+android:orientation="horizontal"><LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+    android:layout_weight="1" android:orientation="vertical" android:paddingVertical="8dp">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Label" android:text="الموج"/>
+    <TextView android:id="@+id/waveValue" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Value" android:paddingTop="2dp" android:text="--"/>
+    <TextView android:id="@+id/waveSub" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Label" android:textSize="11sp"/>
+</LinearLayout><LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+    android:layout_weight="1" android:orientation="vertical" android:paddingVertical="8dp">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Label" android:text="اتجاه الموج"/>
+    <TextView android:id="@+id/wdirValue" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Value" android:paddingTop="2dp" android:text="--"/>
+    <TextView android:id="@+id/wdirSub" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Label" android:textSize="11sp"/>
+</LinearLayout></LinearLayout><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+android:orientation="horizontal"><LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+    android:layout_weight="1" android:orientation="vertical" android:paddingVertical="8dp">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Label" android:text="حرارة المية"/>
+    <TextView android:id="@+id/sstValue" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Value" android:paddingTop="2dp" android:text="--"/>
+    <TextView android:id="@+id/sstSub" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Label" android:textSize="11sp"/>
+</LinearLayout><LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+    android:layout_weight="1" android:orientation="vertical" android:paddingVertical="8dp">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Label" android:text="حالة المد"/>
+    <TextView android:id="@+id/tideValue" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Value" android:paddingTop="2dp" android:text="--"/>
+    <TextView android:id="@+id/tideSub" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Label" android:textSize="11sp"/>
+</LinearLayout></LinearLayout>
+    <TextView android:id="@+id/nextTide" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/Text.Samaa.Label" android:paddingTop="8dp"/>
+</LinearLayout>
+<TextView android:id="@+id/seaUnavailable" android:layout_width="wrap_content" android:layout_height="wrap_content"
+    style="@style/TextAppearance.Material3.BodyMedium" android:textColor="?attr/colorError" android:paddingTop="8dp" android:visibility="gone"/>
+<TextView android:id="@+id/seaNote" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/Text.Samaa.Label" android:paddingTop="8dp" android:textSize="11sp"/></LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+<TextView android:id="@+id/footer" android:layout_width="match_parent" android:layout_height="wrap_content"
+        style="@style/Text.Samaa.Label" android:textSize="10sp" android:paddingTop="4dp"/>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

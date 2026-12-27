@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">سماء</string>
+  <string name="rain_desc">ودجة المطر — بتوريك لما بيمطر</string>
+  <string name="wind_desc">ودجة الرياح — رياح متحركة مع السرعة والاتجاه</string>
+  <string name="gauge_desc">ودجة الحرارة — شريط مع علامة حمرا على القراءة الحالية</string>
+  <string name="sky_desc">ودجة سماء — السما بتحكي الجو، وكل المعلومات جواها</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/w_root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/wx_panel" android:clipToOutline="true"
+    android:layoutDirection="rtl">
+    <ImageView android:id="@+id/w_sky" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:scaleType="centerCrop" android:contentDescription="sky"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="vertical" android:padding="16dp" android:gravity="center_vertical">
+        <TextView android:id="@+id/w_city" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:maxLines="1" android:ellipsize="end" android:textSize="12sp" android:textColor="#E6FFFFFF"
+            android:shadowColor="#66000000" android:shadowRadius="4" android:shadowDy="1"/>
+        <TextView android:id="@+id/w_temp" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textSize="44sp" android:textStyle="bold" android:textColor="#FFFFFFFF" android:includeFontPadding="false"
+            android:layout_marginTop="2dp" android:shadowColor="#59000000" android:shadowRadius="8" android:shadowDy="2"/>
+        <TextView android:id="@+id/w_cond" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:maxLines="1" android:ellipsize="end" android:textSize="13sp" android:textColor="#F2FFFFFF"
+            android:shadowColor="#66000000" android:shadowRadius="4" android:shadowDy="1"/>
+        <TextView android:id="@+id/w_hilow" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:maxLines="1" android:ellipsize="end" android:textSize="11sp" android:textColor="#D9FFFFFF"
+            android:layout_marginTop="2dp" android:shadowColor="#66000000" android:shadowRadius="4" android:shadowDy="1"/>
+    </LinearLayout>
+</FrameLayout>
